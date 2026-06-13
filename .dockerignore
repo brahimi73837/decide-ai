@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.env*
+npm-debug.log*
+test-results
+playwright-report
+blob-report
+e2e
+specs
+.specify
+.claude
+CLAUDE.md
+AGENTS.md
+*.md
+.DS_Store

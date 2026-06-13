@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* ================================================================== */
+/*  DecideAI — "The Decision Ledger"                                   */
+/*  An editorial / analytical-instrument aesthetic: warm paper, ink,   */
+/*  ruled lines, tabular numerals, a single decisive terracotta accent */
+/*  and a forest-green "verdict" mark. Display in Fraunces, data in     */
+/*  IBM Plex Mono. Deliberately NOT the generic violet-on-white look.   */
+/* ================================================================== */
+@theme {
+  --color-canvas: #f4efe3; /* warm paper */
+  --color-surface: #fbf7ee; /* lighter card stock */
+  --color-surface-2: #efe8d8; /* sunken panels */
+  --color-ink: #221d15; /* near-black ink-brown */
+  --color-muted: #6c6151;
+  --color-faint: #a99d88;
+  --color-line: #e3d9c5; /* ruled line */
+  --color-line-strong: #c9bca1;
+
+  --color-accent: #c0432a; /* terracotta / stamp red */
+  --color-accent-strong: #a2351f;
+  --color-accent-soft: #f1ddcf;
+
+  --color-win: #2f6b4f; /* forest green */
+  --color-win-soft: #dbe9dd;
+  --color-ai: #2c5578; /* ink blue (provenance) */
+  --color-ai-soft: #dde6ef;
+
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+
+/* Paper grain overlay — subtle fibrous texture over the whole canvas. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Display headings: Fraunces with high optical contrast. */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Tabular figures for the ledger/data. */
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Engraved small-caps label used across section headers. */
+.ledger-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Hairline ruled background (faint horizontal rules) for the hero. */
+.bg-rules {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 39px,
+    var(--color-line) 39px,
+    var(--color-line) 40px
+  );
+}
+
+/* Number inputs without spinners for the score grid. */
+.no-spin::-webkit-outer-spin-button,
+.no-spin::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spin {
+  -moz-appearance: textfield;
+}
+
+/* Verdict "rubber stamp" border. */
+.stamp {
+  border: 1.5px solid var(--color-accent);
+  box-shadow: 0 0 0 1px var(--color-accent) inset, 2px 2px 0 0 var(--color-accent-soft);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.delay-1 { animation-delay: 0.06s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animation-delay: 0.18s; }
+.delay-4 { animation-delay: 0.24s; }
+
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes sweep {
+  100% { transform: translateX(100%); }
+}
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(192, 67, 42, 0.14), transparent);
+  animation: sweep 1.3s infinite;
+}
